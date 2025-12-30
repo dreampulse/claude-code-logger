@@ -59,12 +59,12 @@ Options:
   -p, --port <port>         Local port to listen on (default: 8000)
   -h, --host <host>         Remote host address (default: api.anthropic.com)
   -r, --remote-port <port>  Remote port (default: 443)
-  --https                   Use HTTPS for remote connection (default: true)
+  --no-https                Use HTTP instead of HTTPS (default: HTTPS enabled)
   --local-https             Accept HTTPS connections locally (default: false)
   --log-body                Log request and response bodies (default: false)
   --merge-sse               Merge Server-Sent Events into readable messages (default: false)
   --debug                   Show debug messages for troubleshooting (default: false)
-  --chat-mode               Show only chat conversation with live streaming (default: true)
+  --no-chat-mode            Disable chat mode (default: chat mode enabled)
   -v, --verbose             Show full prompts without truncation (default: false)
 ```
 
@@ -91,13 +91,13 @@ npm run dev -- start 2>&1 | tee claude-session-$(date +%Y%m%d-%H%M%S).log
 ### General Proxy Usage
 ```bash
 # Proxy any HTTP service
-npm run dev -- start -p 3000 -h example.com -r 80 --https=false --chat-mode=false
+npm run dev -- start -p 3000 -h example.com -r 80 --no-https --no-chat-mode
 
 # Log all traffic with bodies
-npm run dev -- start -h api.example.com --log-body --chat-mode=false
+npm run dev -- start -h api.example.com --log-body --no-chat-mode
 
 # Debug mode for troubleshooting
-npm run dev -- start --debug --log-body --chat-mode=false
+npm run dev -- start --debug --log-body --no-chat-mode
 ```
 
 ## 📸 What You'll See
